@@ -15,7 +15,7 @@ description: >
 ## 使い分け
 
 このスキルの書式で記録しているか、記録の書式がまだないプロジェクトで使う。
-別の書式で記録しているプロジェクトと、project-template 導入済みプロジェクト(`docs/decisions/_template.md` がある)では使わない。
+別の書式で記録しているプロジェクト(`docs/` などに、このスキルの書式でない決定・調査の記録が既にある)と、project-template 導入済みプロジェクト(`docs/decisions/_template.md` がある)では使わない。
 既存の書式に従い、project-template 導入済みの場合はそちらの AGENTS.md と `_template.md` に従う。書式を変えるかはユーザーに確認する。
 
 プロジェクトのナレッジ(意思決定・調査・参照資料・学び)の記録・整理ルール。
