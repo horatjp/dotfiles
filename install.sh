@@ -340,6 +340,39 @@ done
 npm install -g context-mode@1.0.169
 jq -e '.mcpServers["context-mode"]' ~/.pi/agent/mcp.json >/dev/null 2>&1 || pi mcp add context-mode -- context-mode
 
+# OpenCode (anomalyco/opencode。v2 の npm パッケージは @opencode/cli、コマンドは opencode。旧 v1 は opencode-ai)
+npm install -g @opencode/cli
+# 共有スキル(~/.claude/skills)とグローバル指示(~/.claude/CLAUDE.md)は OpenCode が自動で読む。
+# 設定は OpenCode Go だけを使うようにプロバイダーを絞る。Codex と同じく、利用者の設定より強い system 層へリンクする。
+# 利用者の層(~/.config/opencode。OPENCODE_CONFIG_DIR・XDG_CONFIG_HOME で場所が変わる)に古い opencode.json が残っていても、
+# プロジェクトの設定があっても policies を上書きされない。opencode mcp add --global などの書き込みは利用者の層(git 管理外)に入る
+if [ "$(uname)" = Darwin ]; then oc_sys="/Library/Application Support/opencode"; else oc_sys=/etc/opencode; fi
+oc_link="$oc_sys/opencode.jsonc"
+sudo mkdir -p "$oc_sys"
+# system 層は opencode.json と opencode.jsonc の両方を読むので、管理外の opencode.json があれば知らせる
+[ ! -e "$oc_sys/opencode.json" ] || printf '警告: %s があり、OpenCode の制限を上書きするおそれがあります。中身を確かめてください\n' "$oc_sys/opencode.json" >&2
+if [ -L "$oc_link" ] && [ "$(readlink "$oc_link")" != "$HOME/dotfiles/opencode/opencode.jsonc" ]; then
+  # 別の管理元のリンクは置き換えない
+  printf '警告: %s は別の場所(%s)を指すため、OpenCode の設定をリンクしませんでした\n' "$oc_link" "$(readlink "$oc_link")" >&2
+elif [ -L "$oc_link" ] || [ ! -e "$oc_link" ]; then
+  sudo ln -sfn ~/dotfiles/opencode/opencode.jsonc "$oc_link"
+elif [ -f "$oc_link" ]; then
+  sudo mv "$oc_link" "$oc_link.bak.$(date +%Y%m%d%H%M%S).$$"
+  sudo ln -sfn ~/dotfiles/opencode/opencode.jsonc "$oc_link"
+else
+  # フォルダなどの上では ln が中にリンクを作ってしまうので触らない
+  printf '警告: %s が通常のファイルでないため、OpenCode の設定をリンクしませんでした\n' "$oc_link" >&2
+fi
+# 裏で動くサーバーは起動時の設定と環境変数を持ち続けるため、動いているときだけ読み直させる。
+# status は止まっていても終了コード 0 で stopped を出すので、出力が URL のときだけ再起動する
+if oc_status="$(opencode service status 2>/dev/null)"; then
+  case "$oc_status" in
+    http://*|https://*) opencode service restart >/dev/null ;;
+  esac
+else
+  printf '警告: OpenCode のサーバーの状態を読めません。動いていれば opencode service restart で読み直させてください\n' >&2
+fi
+
 # Antigravity CLI (Google。コマンドは agy)
 # 公式スクリプトは ~/.local/bin/agy に置き、既にあれば何もせず終わる(以後は agy 自身が裏で更新する)。
 (agy_installer="$(curl -fsSL https://antigravity.google/cli/install.sh)" && bash <<< "$agy_installer")

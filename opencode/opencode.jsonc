@@ -1,0 +1,22 @@
+// OpenCode(v2)のマシン全体の設定。install.sh が system 層(macOS は /Library/Application Support/opencode、
+// ほかは /etc/opencode)の opencode.jsonc としてリンクする。system 層は利用者(~/.config/opencode)とプロジェクトの設定より強く、
+// policies を上書きされない。そのぶん model もプロジェクトの設定では変えられない(セッションごとの切り替えはできる)。
+// 共有スキル(~/.claude/skills)とグローバル指示(~/.claude/CLAUDE.md)は OpenCode が自動で読むので、ここには書かない。
+{
+  "$schema": "https://opencode.ai/config.json",
+  // OpenCode Go のキーは ~/.env の OPENCODE_GO_API_KEY を読む。
+  // 既定の OPENCODE_API_KEY は従量課金の OpenCode Zen(provider id は opencode)とも共通なので使わない。
+  "providers": {
+    "opencode-go": {
+      "settings": { "apiKey": "{env:OPENCODE_GO_API_KEY}" }
+    }
+  },
+  // OpenCode は環境変数にキーがあるプロバイダー(anthropic・openai・xai など)を自動で使える扱いにするため、
+  // すべて拒否してから OpenCode Go(定額)だけを許す。保存したアカウントにも同じく効く。
+  // Go の枠を使い切ったあとの追加の利用(Extra Usage)はここでは止められないので、OpenCode Console の Go の画面で切っておく。
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "opencode-go", "effect": "allow" }
+  ],
+  "model": "opencode-go/minimax-m3.1-flash"
+}
