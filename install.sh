@@ -372,6 +372,11 @@ if oc_status="$(opencode service status 2>/dev/null)"; then
 else
   printf '警告: OpenCode のサーバーの状態を読めません。動いていれば opencode service restart で読み直させてください\n' >&2
 fi
+# ステータス行のプラグイン(opencode/statusline)。cli.json は OpenCode の画面側も書き込むのでリンクせず、plugins に1項目だけ冪等に足す
+mkdir -p ~/.config/opencode
+[ -f ~/.config/opencode/cli.json ] || echo '{}' > ~/.config/opencode/cli.json
+jq --arg p "$HOME/dotfiles/opencode/statusline" '.plugins = ((.plugins // []) | if index([$p]) then . else . + [$p] end)' ~/.config/opencode/cli.json > ~/.config/opencode/cli.json.tmp
+mv ~/.config/opencode/cli.json.tmp ~/.config/opencode/cli.json
 
 # Antigravity CLI (Google。コマンドは agy)
 # 公式スクリプトは ~/.local/bin/agy に置き、既にあれば何もせず終わる(以後は agy 自身が裏で更新する)。
