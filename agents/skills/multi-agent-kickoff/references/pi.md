@@ -37,11 +37,10 @@ effort は、どの役も `--thinking medium` から始める(未測定の目安
 Go のモデルの作業は Pi か OpenCode。1回の依頼の中で別の会社のモデルのサブエージェントにレビューさせたいとき・許可の規則で守りたいときは OpenCode、ほかは Pi。
 
 - **境界は Pi と同じ。** 実装とレビューは別の提供元にする。モデルは `opencode-go/<id>` で固定する。
-- **提供元の絞り込みを起動前に確かめる。** OpenCode は環境変数に鍵のある提供元を自動で使うので、全体設定(`~/.config/opencode/opencode.jsonc`)で `opencode-go` 以外を断っておく。`opencode models` が `opencode-go/` だけなら効いている。そうでなければ起動しない。
-- **Go の枠は入口で見る。** 画面にも出力にも枠の残りは出ない(画面下の「% used」は会話の長さ)。使用量の入口(公式の資料に無い `GET https://opencode.ai/inference/go/v1/usage`、Go のキー)を起動の前と終わりに読んで記録する。10% の決まりは Pi と同じ。取得に失敗したら起動しない。
-- **起動:** 環境変数 `OPENCODE_CONFIG_CONTENT` に `{"model":"opencode-go/<id>","permissions":[...]}` を入れ、`opencode --standalone --auto` で開く。モデルと断る規則がその起動にだけ効く。`--auto` は断る規則以外を全部許す。断る規則は `{"action":"shell","resource":"git push*","effect":"deny"}` の形で、`&&` でつないだコマンドも全体を判定する。ただし許したコマンドの中から消す操作(例 `python3 -c "os.remove(...)"`)は止まらないので、消す操作は依頼文でも禁じる。
-- **サブエージェント:** 設定の `agents` で別のモデル・別の権限(書き換えとシェルを断る)のレビュー役を作れる。
+- **提供元の絞り込みを起動前に確かめる。** OpenCode は環境変数に鍵のある提供元を自動で使うので、全体設定(`~/.config/opencode/opencode.jsonc`)で `opencode-go` 以外を断っておく。実際に起動するのと同じ条件(作業フォルダ・環境変数・`--standalone`)で `opencode models --standalone` を流し、一覧が空でなく全部 `opencode-go/` であることを見る。そうでなければ起動しない。
+- **Go の枠は入口で見る。** 画面にも出力にも枠の残りは出ない(画面下の「% used」は会話の長さ)。使用量の入口(公式の資料に無い `GET https://opencode.ai/inference/go/v1/usage`、Go のキー)を起動の前・作業の区切り・終わりに読んで記録する。止める割合・取得失敗・古い値・Extra Usage は上の「境界」と同じ。
+- **起動:** 環境変数 `OPENCODE_CONFIG_CONTENT` に `{"model":"opencode-go/<id>","permissions":[...]}` を入れて開く。モデルと断る規則がその起動にだけ効く。断る規則は `external_directory` の `*`(作業フォルダの外。秘密のファイルを含む)と、シェルの `git commit*`・`git push*`・`git stash*`・`git reset*`・`git checkout*`・`git branch*`・`rm *`(形は `{"action":"shell","resource":"git push*","effect":"deny"}`)にそろえ、`opencode --standalone --auto` で開く。`--auto` は断る規則以外を全部許すので、この規則を渡したときだけ使う。渡さないなら `--auto` を付けず(`opencode --standalone`)、確認画面で playbook の決まりどおり許可する。`&&` でつないだコマンドも全体を判定するが、許したコマンドの中から消す操作(例 `python3 -c "os.remove(...)"`)は止まらないので、消す操作は依頼文でも禁じる。
+- **サブエージェント:** 設定の `agents` で別のモデル・別の権限(書き換えとシェルを断る)のレビュー役を作れる。レビュー役のモデルも Go(`opencode-go/<id>`)に固定する。
 - **確認画面:** 「聞く」のコマンドの確認画面は Enter で1回許せる(許す前に画面を読む。許可は playbook §2 のとおり)。
 - **終わりの見分け:** herdr では agent が `opencode` と認識される。状態は作業の途中で `blocked` になることがある(確認画面が無くても)ので、状態でなく報告ファイルの最後の行で終わりを見る。
-- **画面なし:** `opencode run -m opencode-go/<id> [--auto] '<依頼>'`。「聞く」のコマンドは自動で断られ、止まって待たない。
-- 設定を変えたら裏のサーバー(`opencode service`)を再起動しないと効かない。
+- **画面なし:** `opencode run --standalone -m opencode-go/<id> [--auto] '<依頼>'`(`--auto` は上の断る規則を渡したときだけ)。「聞く」のコマンドは自動で断られ、止まって待たない。
