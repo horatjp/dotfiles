@@ -24,7 +24,7 @@ description: 複数のAIエージェント(監督・実装・レビューなど)
 - [references/templates/request-review.md](references/templates/request-review.md) — レビュー役への依頼
 
 ## 予備環境(Pi)
-B の組で、Claude と Codex が使えないとき、またはそれ以外のモデルを入れたいときに使う。費用の上限と見張り(OpenRouter は費用の自動の見張り、Go は枠の残りを監督が見る)・提供元の固定・承認は境界なので、[references/pi.md](references/pi.md) を確かめてから。
+B の組で、Claude と Codex が使えないとき、またはそれ以外のモデルを入れたいときに使う。費用の上限と見張り(OpenRouter は費用の自動の見張り、Go は枠の残りを監督が見る)・提供元の固定・承認は境界なので、[references/pi.md](references/pi.md) を確かめてから。Go のモデルは OpenCode の CLI でも使える(使い分けと起動の形は同じ pi.md の「OpenCode の CLI で使うとき」)。
 
 ## 原本と更新
 このスキルが原本。新しいモデルを測り終えたとき、週1回の全体監査のとき、同じ詰まりが2回起きたときに見直す。直した内容はユーザーに1〜2行で報告する。
