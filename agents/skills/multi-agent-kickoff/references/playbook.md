@@ -28,7 +28,7 @@
 |---|---|---|
 | 監督 | Claude Opus 5.5 medium | 常に(主のレビュー役にはしない) |
 | 実装 | Codex GPT-6.2 Sol medium | 常に |
-| レビュー(Sol の作業) | Claude Sonnet 5.5 medium | 常に |
+| レビュー(Sol の作業) | 個人は Claude Sonnet 5.5 medium、会社は Claude Opus 5.5 high(枠に余裕がある間) | 常に |
 | レビュー(Claude の作業) | Codex GPT-6.2 Astra medium(混雑で動かないときは GPT-6.1 Terra medium) | Sonnet・Fable など Claude 側が実装・執筆したとき |
 | 2本目の実装 | Claude Sonnet 5.5 medium | 並行させたいとき(手戻りの影響が小さい作業) |
 | 重いレビュー | Sol の作業は Claude Fable 5.2 high、Claude の作業は Codex GPT-6.2 Astra xhigh、さらにもう1者(少なくとも1者は作業した側と別会社) | 重い変更(§2) |
