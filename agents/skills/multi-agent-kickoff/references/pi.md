@@ -22,7 +22,6 @@ B の組で、Claude と Codex が使えないとき、または Claude・Codex 
 | 監督 | DeepSeek V4 Pro | 依頼とまとめだけ |
 | 実装 | DeepSeek V4.1 Flash | MiniMax M3.1 Flash を実装に使う場合は、レビューを別の会社のモデルにする |
 | レビュー | MiniMax M3.1 Flash | 監督・実装と別の会社。重さと説明は監督が付け直す |
-| 重いレビューの候補 | Kimi K3 | 未確認 |
 
 effort は、どの役も `--thinking medium` から始める(未測定の目安)。起動の旗で必ず渡す。
 予備なら監督も Pi にしてよい。Pi を使うときは、役割と、OpenRouter を使うなら金額をその都度ユーザーに決めてもらう。Pi の既定のモデルは Go のもの(例: MiniMax M3.1 Flash)にしておく。モデルを指定し忘れても OpenRouter に流れないようにするため。
