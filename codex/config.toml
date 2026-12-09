@@ -23,10 +23,6 @@ hooks = true
 [tui]
 status_line = ["model-with-reasoning", "current-dir", "git-branch", "context-remaining", "five-hour-limit", "weekly-limit", "thread-name"]
 
-[mcp_servers.context7]
-command = "npx"
-args = [ "@upstash/context7-mcp@latest" ]
-
 [mcp_servers.chrome-devtools]
 command = "npx"
 args = [ "chrome-devtools-mcp@latest", "--isolated=true", "--headless=true", "--executablePath=", "--chromeArg=--no-sandbox", "--chromeArg=--disable-setuid-sandbox", "--chromeArg=--disable-dev-shm-usage" ]
