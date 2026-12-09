@@ -8,7 +8,6 @@
       "Read(**/*secret*)",
       "Read(~/.ssh/**)",
       "Read(~/.aws/**)",
-      "Bash(sudo:*)",
       "Bash(rm -rf:*)",
       "Bash(git reset:*)",
       "Bash(git rebase:*)",
