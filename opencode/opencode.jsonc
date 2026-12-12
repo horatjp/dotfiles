@@ -18,5 +18,5 @@
     { "action": "provider.use", "resource": "*", "effect": "deny" },
     { "action": "provider.use", "resource": "opencode-go", "effect": "allow" }
   ],
-  "model": "opencode-go/minimax-m3.1-flash"
+  "model": "opencode-go/glm-5.4"
 }
