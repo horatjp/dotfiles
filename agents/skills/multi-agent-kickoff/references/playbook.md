@@ -26,13 +26,13 @@
 
 | 役割 | モデル | 使う場面 |
 |---|---|---|
-| 監督 | Claude Opus 5.5 medium | 常に(主のレビュー役にはしない) |
+| 監督 | Claude Opus 5.6 medium | 常に(主のレビュー役にはしない) |
 | 実装 | Codex GPT-6.2 Sol medium | 常に |
-| レビュー(Sol の作業) | 個人は Claude Sonnet 5.5 medium、会社は Claude Opus 5.5 high(枠に余裕がある間) | 常に |
+| レビュー(Sol の作業) | 個人は Claude Sonnet 5.6 medium、会社は Claude Opus 5.5 high(枠に余裕がある間) | 常に |
 | レビュー(Claude の作業) | Codex GPT-6.3 Astra medium(混雑で動かないときは GPT-6.1 Terra medium) | Sonnet・Fable など Claude 側が実装・執筆したとき |
-| 2本目の実装 | Claude Sonnet 5.5 medium | 並行させたいとき(手戻りの影響が小さい作業) |
+| 2本目の実装 | Claude Sonnet 5.6 medium | 並行させたいとき(手戻りの影響が小さい作業) |
 | 重いレビュー | Sol の作業は Claude Fable 5.2 high、Claude の作業は Codex GPT-6.3 Astra high、さらにもう1者(少なくとも1者は作業した側と別会社) | 重い変更(§2) |
-| 再現テスト係・事実確認 | Claude Sonnet 5.5 medium(事実確認は書き手が Claude なら Codex GPT-6.2 Sol) | 仕様が細かい実装の前・新モデルの ID や料金の確認。書き手と別系統 |
+| 再現テスト係・事実確認 | Claude Sonnet 5.6 medium(事実確認は書き手が Claude なら Codex GPT-6.2 Sol) | 仕様が細かい実装の前・新モデルの ID や料金の確認。書き手と別系統 |
 | 週1回の全体監査 | Claude Fable 5.2 high + Codex GPT-6.3 Astra high | 週1回。Codex の週の枠に余裕がある日 |
 | 量の多いレビュー・急がない実装(個人だけ) | Gemini 4 Neon medium(agy) | 個人の契約の作業で、Claude・ChatGPT の枠を抑えたいとき(下の B)。会社では使わない |
 
@@ -52,7 +52,7 @@
 - **複数の作業を並べる。** 別のファイルを触る作業ごとに、取り込み先のブランチを起点として `git worktree add` で作業場所を分ける。依頼文・共通の指示・報告は各 worktree に置き、ファイル名も作業ごとに分ける。監督は各 worktree で実装役を起動し、報告の合図を見張り、別系統に作業ごとの差分をレビューさせる。門番を通った作業から監督がコミットして取り込み、取り込み先で全体の試験を回す。片付けは自分が開いた端末と、対象を確かめて承認を得た worktree・ブランチに限る(`git worktree remove`・`git branch -d`)。
   - プロジェクトに並行作業の台本があればそれを使ってよい。
   - agy も新しい worktree で信頼の確認が出る(扱いは上の確認画面の項)。並べて負荷が高いと既存のテストが揺れることがある。
-  - **会社の組では2本をふつうにする。** Claude の枠に余裕があり、別のファイルを触る作業が2つあれば、Sol(レビュー Claude Opus 5.5 high)と Claude Sonnet 5.5 medium(レビュー Codex GPT-6.3 Astra medium)で並べる。3本以上は監督のレビューと取り込みが詰まるため、ふだんはしない。
+  - **会社の組では2本をふつうにする。** Claude の枠に余裕があり、別のファイルを触る作業が2つあれば、Sol(レビュー Claude Opus 5.5 high)と Claude Sonnet 5.6 medium(レビュー Codex GPT-6.3 Astra medium)で並べる。3本以上は監督のレビューと取り込みが詰まるため、ふだんはしない。
 
 ## 4. 連絡と見張り
 - 依頼は、報告ディレクトリのファイル(`reports/<日付>/req-<名前>.md` など)に書き、`hc send <端末> -- '<ファイル>を読んでその依頼どおりに進めてください'` の1行で知らせる(伝言は `--` を付ける。TUI は `herdr agent prompt`)。Codex の作業役には `hc send` を使わせない(サンドボックスで通らない)。Codex の知らせは報告ファイルの合図だけにし、Claude・Pi の作業役は `hc send` で話してよい。Codex が実装役のときは、レビューの依頼も監督が送る。
