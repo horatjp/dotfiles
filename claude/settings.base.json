@@ -32,7 +32,6 @@
     "command": "sh ~/.claude/hooks/usagebar-statusline.sh"
   },
   "skipDangerousModePermissionPrompt": true,
-  "advisorModel": "fable",
   "inputNeededNotifEnabled": false,
   "agentPushNotifEnabled": true,
   "syncClaudeAiSkills": false,
